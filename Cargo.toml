@@ -1,0 +1,44 @@
+[package]
+name = "axum-resumablejs"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Blackcube Resumable for axum: the three routes of Resumable.js uploads — a chunk tested and uploaded, the preview of a file, a temporary file deleted — on the service of blackcube-resumablejs. Port of the handlers of blackcube/resumable."
+authors = ["Philippe Gaultier <philippe@blackcube.io>"]
+license = "BSD-3-Clause"
+homepage = "https://github.com/blackcubeio/axum-resumablejs"
+repository = "https://github.com/blackcubeio/axum-resumablejs"
+readme = "README.md"
+keywords = ["upload", "resumable", "chunks", "axum", "preview"]
+categories = ["web-programming::http-server", "filesystem", "asynchronous"]
+include = ["src/**", "tests/*.rs", "tests/support/**", "README.md", "CHANGELOG.md", "LICENSE.md"]
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["multipart", "query"] }
+# Les icônes de type de fichier (`CacheFile::filetype_icon()`), et l'erreur de chemin que la suppression répond par
+# un 403.
+blackcube-fileprovider = "1.2"
+# Le `(int)` du PHP sur les numéros de morceau d'une requête.
+blackcube-php-compat = "1.1"
+# Le service derrière les routes, sa configuration, ses erreurs.
+blackcube-resumablejs = "2.0"
+serde_json = "1"
+# La lecture du dossier d'icônes de l'application.
+tokio = { version = "1", features = ["fs"] }
+# Le flux d'un aperçu rendu comme corps de la réponse.
+tokio-util = { version = "0.7", features = ["io"] }
+tracing = "0.1"
+
+[dev-dependencies]
+blackcube-fileprovider = { version = "1.2", features = ["s3"] }
+dotenvy = "0.15"
+# Le format et la taille d'une vignette, comparés à ceux que le PHP a mesurés.
+image = { version = "0.25", default-features = false, features = ["gif", "jpeg", "png", "webp"] }
+# L'empreinte d'un contenu rendu tel quel, comparée à celle que le PHP a mesurée.
+sha1 = "0.11"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower = { version = "0.5", features = ["util"] }
+
+[lints.clippy]
+# Signature Blackcube : comparaison explicite (`x == false`), jamais `!x`.
+bool_comparison = "allow"
