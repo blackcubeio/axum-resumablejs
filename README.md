@@ -7,6 +7,10 @@ application mounts them itself, where it wants and behind the layers it wants. T
 
 Its client side is **`@blackcube/aurelia-bridge-resumablejs`** (the `blak-upload` attribute).
 
+Documentation: [docs/](https://github.com/blackcubeio/axum-resumablejs/blob/main/docs/index.md) for developers,
+[llm-doc/](https://github.com/blackcubeio/axum-resumablejs/blob/main/llm-doc/index.md) for LLMs — both shipped in the
+crate as well.
+
 ## Installation
 
 ```toml
