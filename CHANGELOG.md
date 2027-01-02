@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+- The description of the crate says first what it does (`Cargo.toml`).
+
 ## [1.0.1] - 2026-12-31
 
 - Documentation: `docs/` for developers and `llm-doc/` for LLMs, shipped in the crate.
